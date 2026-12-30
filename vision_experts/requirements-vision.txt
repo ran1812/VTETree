@@ -1,0 +1,17 @@
+# Grounding DINO and Depth Anything
+-r requirements-gradio.txt
+torch==1.13.1
+torchvision==0.14.1
+numpy==1.26.4
+opencv-python==4.9.0.80
+huggingface-hub==0.26.3
+transformers==4.46.3
+tokenizers==0.20.3
+supervision==0.25.0
+timm==0.4.12
+yapf==0.40.2
+addict==2.4.0
+pycocotools==2.0.7
+matplotlib==3.8.3
+scipy==1.12.0
+einops==0.8.0

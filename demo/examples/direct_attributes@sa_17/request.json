@@ -1,0 +1,25 @@
+{
+  "target_object": [
+    "little girl's shirt"
+  ],
+  "bbox": [
+    [
+      1682,
+      1175,
+      28,
+      31
+    ]
+  ],
+  "question": "What is the color of the little girl's shirt?",
+  "options": [
+    "The color of the little girl's shirt is black.",
+    "The color of the little girl's shirt is white.",
+    "The color of the little girl's shirt is pink.",
+    "The color of the little girl's shirt is yellow."
+  ],
+  "query": "What is the color of the little girl's shirt? Options: (A) The color of the little girl's shirt is black. (B) The color of the little girl's shirt is white. (C) The color of the little girl's shirt is pink. (D) The color of the little girl's shirt is yellow.",
+  "images": [
+    "sa_17.jpg"
+  ],
+  "answer": "(C)"
+}
