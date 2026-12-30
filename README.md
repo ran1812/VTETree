@@ -2,7 +2,7 @@
 
 **Mitigating Tool Unawareness of VLM-Based Agents via Visual-Centric Tool-Evidence Tree**
 
-[Method](#method) · [Results](#results) · [Demo](#demo) · [Installation](#installation) · [VStarBench evaluation](#vstarbench-evaluation) · [Citation](#citation)
+[Method](#method) · · [Demo](#demo) · [Installation](#installation) · [VStarBench evaluation](#vstarbench-evaluation) · [Citation](#citation)
 
 VTETree is a training-free, zero-shot framework for vision-language agents. A detector can miss a child when prompted with `girl` yet return a useful crop for `person`. VTETree tries several tool configurations, checks the evidence they produce, and keeps useful observations available across branches of a search tree.
 
@@ -19,23 +19,6 @@ The **Visual-Centric Tool-Evidence Tree** records how each observation depends o
 
 ![Tree evolution after detection succeeds or fails](docs/assets/evolution.png)
 
-The main experiments used a maximum tree width of **B = 3** and **M = 5** candidate commands. On VStarBench with GPT-4.1, increasing M from 1 to 5 raised the valid-call rate from **54.3% to 70.5%**. A call counted as valid when a retained crop covered at least 90% of a ground-truth box.
-
-## Results
-
-Accuracy (%) from Tables 1 and 2 of the paper. Each row uses VTETree with the indicated backbone. Bold marks the highest score in each column.
-
-| Backbone | VStarBench | HRBench4K | VLMsAreBlind | MathVista | MathVision_MINI |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-4o | 83.8 | 74.1 | 59.8 | 66.2 | 35.2 |
-| GPT-4.1 | 86.9 | 77.4 | **70.5** | 73.8 | **51.3** |
-| Qwen2.5-VL-72B-Instruct | **88.5** | **77.6** | 62.6 | **75.4** | 39.5 |
-| Qwen2.5-VL-7B-Instruct | 82.7 | 71.4 | 54.3 | 67.6 | 28.9 |
-
-
-On VStarBench, GPT-4.1 improves from 68.1% with direct prompting to 86.9% with VTETree, a gain of **18.8 percentage points**. The GPT-4.1 runner here follows the third repeat run. That run answered 167 of 191 questions correctly (87.4%). The 86.9% figure is the main result reported in Table 1.
-
-This repository includes the VStarBench runner and evaluator. The other four benchmarks are reported here for context. The Qwen serving path is experimental.
 
 ## Demo
 
@@ -182,16 +165,6 @@ The evaluator asks GPT-4o mini to extract an option letter from each answer and 
 
 Run `python -m unittest discover -s tests -v` with the Qwen processor cached locally. Export `VTETREE_PROCESSOR` in the shell if you use a custom directory. The tests use scripted model responses and mock service clients. They exercise image cropping, evidence handling, tool registration, and answer extraction.
 
-## Citation
-
-```bibtex
-@inproceedings{xiang2027vtetree,
-  title     = {{VTETree}: Mitigating Tool Unawareness of {VLM}-Based Agents via Visual-Centric Tool-Evidence Tree},
-  author    = {Xiang, Yuran and Wang, Zifan and Wu, Yunong and Wu, Yutong and Deng, Zhi-Hong},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}
-```
 
 ## Acknowledgments and licensing
 
