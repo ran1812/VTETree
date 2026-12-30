@@ -25,14 +25,13 @@ The main experiments used a maximum tree width of **B = 3** and **M = 5** candid
 
 Accuracy (%) from Tables 1 and 2 of the paper. Each row uses VTETree with the indicated backbone. Bold marks the highest score in each column.
 
-| Backbone | VStarBench | HRBench4K | VLMsAreBlind¹ | MathVista | MathVision_MINI |
+| Backbone | VStarBench | HRBench4K | VLMsAreBlind | MathVista | MathVision_MINI |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-4o | 83.8 | 74.1 | 59.8 | 66.2 | 35.2 |
 | GPT-4.1 | 86.9 | 77.4 | **70.5** | 73.8 | **51.3** |
 | Qwen2.5-VL-72B-Instruct | **88.5** | **77.6** | 62.6 | **75.4** | 39.5 |
 | Qwen2.5-VL-7B-Instruct | 82.7 | 71.4 | 54.3 | 67.6 | 28.9 |
 
-¹ The VLMsAreBlind subset contains one example per prompt and DPI combination.
 
 On VStarBench, GPT-4.1 improves from 68.1% with direct prompting to 86.9% with VTETree, a gain of **18.8 percentage points**. The GPT-4.1 runner here follows the third repeat run. That run answered 167 of 191 questions correctly (87.4%). The 86.9% figure is the main result reported in Table 1.
 
